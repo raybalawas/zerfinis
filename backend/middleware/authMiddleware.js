@@ -1,10 +1,13 @@
-const jwt = require("jsonwebtoken");
-const Admin = require("../models/Admin");
+// const jwt = require("jsonwebtoken");
+import jwt from "jsonwebtoken";
+// const Admin = require("../models/Admin");
+import Admin from "../models/Admin.js";
 
-exports.protectAdmin = async (req, res, next) => {
+const protectAdmin = async (req, res, next) => {
   try {
     const token = req.headers.authorization?.split(" ")[1];
-    if (!token) return res.status(401).json({ message: "Unauthorized: No token" });
+    if (!token)
+      return res.status(401).json({ message: "Unauthorized: No token" });
 
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
     const admin = await Admin.findById(decoded.id).select("-password");
@@ -13,6 +16,10 @@ exports.protectAdmin = async (req, res, next) => {
     req.admin = admin;
     next();
   } catch (err) {
-    return res.status(401).json({ message: "Token failed", error: err.message });
+    return res
+      .status(401)
+      .json({ message: "Token failed", error: err.message });
   }
 };
+
+export { protectAdmin };

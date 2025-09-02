@@ -1,6 +1,9 @@
-const express = require("express");
-const Service = require("../models/Service");
-const { protectAdmin } = require("../middleware/authMiddleware");
+// const express = require("express");
+// const Service = require("../models/Service");
+// const { protectAdmin } = require("../middleware/authMiddleware");
+import express from "express";
+import Service from "../models/Service.js";
+import { protectAdmin } from "../middleware/authMiddleware.js";
 
 const router = express.Router();
 
@@ -30,4 +33,4 @@ router.delete("/:id", async (req, res) => {
   res.json({ message: "Deleted" });
 });
 
-module.exports = router;
+export default router;

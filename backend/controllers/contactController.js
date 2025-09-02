@@ -1,8 +1,9 @@
-const nodemailer = require("nodemailer");
+// const nodemailer = require("nodemailer");
 // controllers/contactController.js\
-const Contact = require("../models/Contact");
-
-exports.submitContactForm = async (req, res) => {
+// const Contact = require("../models/Contact");
+import nodemailer from "nodemailer";
+import Contact from "../models/Contact.js";
+const submitContactForm = async (req, res) => {
   try {
     const { name, email, phone, message } = req.body;
     console.log("Form Data Received:", req.body);
@@ -22,11 +23,9 @@ exports.submitContactForm = async (req, res) => {
     // Optional: Validate email format
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(email)) {
-      return res
-        .status(400)
-        .json({
-          fieldErrors: { email: "Please provide a valid email address" },
-        });
+      return res.status(400).json({
+        fieldErrors: { email: "Please provide a valid email address" },
+      });
     }
     console.log("Input validation passed");
     await Contact.create({
@@ -36,37 +35,50 @@ exports.submitContactForm = async (req, res) => {
       message,
     });
     console.log("Contact form data saved to database");
-    
-    const transporter = nodemailer.createTransport({
-      service: "gmail", // Or another provider or SMTP config
-      auth: {
-        user: "raybalawas@gmail.com", // Replace with your Gmail
-        pass: "cqfflnhmkedpheha", // Replace with App Password
-      },
-    });
 
-    const mailOptions = {
-      from: `"PixelGenix Website" <raybalawas@gmail.com>`,
-      to: "pixelgenixitsolutions@gmail.com",
-      subject: `📩 New Contact Form Submission from ${name}`,
-      html: `
-        <h3>New Contact Form Submission</h3>
-        <p><strong>Name:</strong> ${name}</p>
-        <p><strong>Email:</strong> ${email}</p>
-        <p><strong>Phone:</strong> ${phone}</p>
-        <p><strong>Message:</strong><br/>${message}</p>
-      `,
-    };
+    // const transporter = nodemailer.createTransport({
+    //   service: "gmail", // Or another provider or SMTP config
+    //   auth: {
+    //     // user: "raybalawas@gmail.com", // Replace with your Gmail
+    //     // pass: "cqfflnhmkedpheha", // Replace with App Password
+    //     user: process.env.EMAIL_USER, // from .env
+    //     pass: process.env.EMAIL_PASS,
+    //   },
+    // });
 
-    await transporter
-      .sendMail(mailOptions)
-      .then(() => {
-        console.log("Email sent successfully");
-      })
-      .catch((error) => {
-        console.error("Error sending email:", error);
-        return res.status(500).json({ error: "Failed to send email" });
-      });
+    // const mailOptions = {
+    //   from: `"Zerfinis Website" <raybalawas@gmail.com>`,
+    //   to: "zerfinix@gmail.com",
+    //   subject: `📩 New Contact Form Submission from ${name}`,
+    //   html: `
+    //     <h3>New Contact Form Submission</h3>
+    //     <p><strong>Name:</strong> ${name}</p>
+    //     <p><strong>Email:</strong> ${email}</p>
+    //     <p><strong>Phone:</strong> ${phone}</p>
+    //     <p><strong>Message:</strong><br/>${message}</p>
+    //   `,
+    // };
+
+    // try {
+    //   await transporter.sendMail(mailOptions);
+    //   console.log("Email sent successfully");
+    //   return res
+    //     .status(200)
+    //     .json({ message: "Contact form submitted successfully!" });
+    // } catch (error) {
+    //   console.error("Error sending email:", error);
+    //   return res.status(500).json({ error: "Failed to send email" });
+    // }
+
+    // await transporter
+    //   .sendMail(mailOptions)
+    //   .then(() => {
+    //     console.log("Email sent successfully");
+    //   })
+    //   .catch((error) => {
+    //     console.error("Error sending email:", error);
+    //     return res.status(500).json({ error: "Failed to send email" });
+    //   });
 
     res.status(200).json({ message: "Contact form submitted successfully!" });
   } catch (error) {
@@ -74,3 +86,5 @@ exports.submitContactForm = async (req, res) => {
     res.status(500).json({ error: "Something went wrong" });
   }
 };
+
+export { submitContactForm };

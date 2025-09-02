@@ -1,13 +1,29 @@
-const mongoose = require("mongoose");
+import mongoose from "mongoose";
 
-const serviceSchema = new mongoose.Schema({
-  title: String,
-  description: String,
-  price: Number,
-  duration: String,
-  category: String,
-  image: String, // Optional
-  createdAt: { type: Date, default: Date.now },
-});
+const serviceSchema = new mongoose.Schema(
+  {
+    title: {
+      type: String,
+      required: true,
+    },
+    description: {
+      type: String,
+    },
+    price: {
+      type: Number,
+    },
+    duration: {
+      type: String,
+    },
+    category: {
+      type: String,
+    },
+    image: {
+      type: String,
+    },
+  },
+  { timestamps: true }
+);
 
-module.exports = mongoose.model("Service", serviceSchema);
+const ServiceModel = mongoose.model("Service", serviceSchema);
+export default ServiceModel;

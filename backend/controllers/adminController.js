@@ -1,12 +1,15 @@
-const Admin = require("../models/Admin");
-const jwt = require("jsonwebtoken");
-const bcrypt = require("bcryptjs");
+// const Admin = require("../models/Admin");
+import Admin from "../models/Admin.js";
+// const jwt = require("jsonwebtoken");
+import jwt from "jsonwebtoken";
+// const bcrypt = require("bcryptjs");
+import bcrypt from "bcryptjs";
 
 const generateToken = (id) => {
   return jwt.sign({ id }, process.env.JWT_SECRET, { expiresIn: "7d" });
 };
 
-exports.adminLogin = async (req, res) => {
+const adminLogin = async (req, res) => {
   const { email, password } = req.body;
   try {
     const admin = await Admin.findOne({ email });
@@ -25,7 +28,7 @@ exports.adminLogin = async (req, res) => {
 };
 
 // Register admin manually once
-exports.registerAdmin = async (req, res) => {
+const registerAdmin = async (req, res) => {
   const { email, password } = req.body;
   const exists = await Admin.findOne({ email });
   if (exists) return res.status(400).json({ message: "Admin already exists" });
@@ -38,10 +41,11 @@ exports.registerAdmin = async (req, res) => {
 };
 
 // ✅ Protected route controller
-exports.getProtectedData = async (req, res) => {
+const getProtectedData = async (req, res) => {
   res.status(200).json({
     message: "Welcome to the protected admin route!",
     admin: req.admin,
   });
 };
 
+export { adminLogin, registerAdmin, getProtectedData };

@@ -11,7 +11,7 @@ const sendMail = async (to, subject, html) => {
   });
 
   const mailOptions = {
-    from: `"The Fusiysan" <${process.env.EMAIL_USER}>`,
+    from: `"The Zerfinis" <${process.env.EMAIL_USER}>`,
     to,
     subject,
     html,

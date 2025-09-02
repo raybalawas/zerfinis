@@ -1,7 +1,9 @@
-const express = require("express");
-const router = express.Router();
-const { submitEnquiry } = require("../controllers/enquiryController");
+// // const express = require("express");
+// import express from "express";
+// const router = express.Router();
+// // const { submitEnquiry } = require("../controllers/enquiryController");
+// import { submitEnquiry } from "../controllers/enquiryController.js";
 
-router.post("/", submitEnquiry);
+// router.post("/", submitEnquiry);
 
-module.exports = router;
+// export default router;
