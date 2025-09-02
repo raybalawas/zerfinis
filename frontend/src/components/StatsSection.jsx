@@ -16,7 +16,7 @@ const StatsSection = () => {
           <span className="text-indigo-600">Technology at Heart</span>
         </h2>
         <p className="text-gray-600">
-          At <span className="font-semibold text-indigo-600">Zerfinix</span>, we
+          At <span className="font-semibold text-indigo-600">Zerfinis</span>, we
           don’t just provide APIs — we empower businesses to connect smarter.
           With our robust
           <span className="font-semibold">

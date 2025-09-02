@@ -352,7 +352,13 @@ const Navbar = () => {
             to="/products"
             className="text-gray-700 hover:text-indigo-600 font-medium"
           >
-            My New Products
+            Our New Products
+          </Link>
+          <Link
+            to="/career"
+            className="text-gray-700 hover:text-indigo-600 font-medium"
+          >
+            Career
           </Link>
           <Link
             to="/contact"
@@ -446,7 +452,13 @@ const Navbar = () => {
               to="/products"
               className="text-gray-700 hover:text-indigo-600 font-medium"
             >
-              My New Products
+              Our New Products
+            </Link>
+            <Link
+              to="/career"
+              className="text-gray-700 hover:text-indigo-600 font-medium"
+            >
+              Career
             </Link>
             <Link
               to="/contact"

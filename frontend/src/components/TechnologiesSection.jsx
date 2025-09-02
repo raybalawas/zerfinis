@@ -2,9 +2,14 @@ import React from "react";
 import { motion } from "framer-motion";
 
 const technologies = [
-  "Kotlin", "AI / ML", "Swift", "Python", "Blockchain",
-  "React Native", "TensorFlow", "Flutter",
-  "Angular", "Vue.JS", "Ionic", "MEAN Stack"
+  "MERN Stack",
+  "MEAN Stack",
+  "React Native",
+  "Node.JS",
+  "Laravel",
+  "PHP",
+  "AI / ML",
+  "Vue.JS",
 ];
 
 const TechnologiesSection = () => {
