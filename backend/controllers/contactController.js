@@ -1,8 +1,8 @@
 // const nodemailer = require("nodemailer");
 // controllers/contactController.js\
 // const Contact = require("../models/Contact");
-import nodemailer from "nodemailer";
 import Contact from "../models/Contact.js";
+import sendMail from "../utils/sendMail.js";
 const submitContactForm = async (req, res) => {
   try {
     const { name, email, phone, message } = req.body;
@@ -36,51 +36,29 @@ const submitContactForm = async (req, res) => {
     });
     console.log("Contact form data saved to database");
 
-    // const transporter = nodemailer.createTransport({
-    //   service: "gmail", // Or another provider or SMTP config
-    //   auth: {
-    //     // user: "raybalawas@gmail.com", // Replace with your Gmail
-    //     // pass: "cqfflnhmkedpheha", // Replace with App Password
-    //     user: process.env.EMAIL_USER, // from .env
-    //     pass: process.env.EMAIL_PASS,
-    //   },
-    // });
+    // ✅ Send email using helper
+    try {
+      const subject = "📩 New Contact Form Submission";
+      const html = `
+        <h2>New Contact Form Submission</h2>
+        <p><strong>Name:</strong> ${name}</p>
+        <p><strong>Email:</strong> ${email}</p>
+        <p><strong>Phone:</strong> ${phone || "N/A"}</p>
+        <p><strong>Message:</strong></p>
+        <p>${message}</p>
+      `;
 
-    // const mailOptions = {
-    //   from: `"Zerfinis Website" <raybalawas@gmail.com>`,
-    //   to: "zerfinix@gmail.com",
-    //   subject: `📩 New Contact Form Submission from ${name}`,
-    //   html: `
-    //     <h3>New Contact Form Submission</h3>
-    //     <p><strong>Name:</strong> ${name}</p>
-    //     <p><strong>Email:</strong> ${email}</p>
-    //     <p><strong>Phone:</strong> ${phone}</p>
-    //     <p><strong>Message:</strong><br/>${message}</p>
-    //   `,
-    // };
+      await sendMail(process.env.EMAIL_USER, subject, html);
 
-    // try {
-    //   await transporter.sendMail(mailOptions);
-    //   console.log("Email sent successfully");
-    //   return res
-    //     .status(200)
-    //     .json({ message: "Contact form submitted successfully!" });
-    // } catch (error) {
-    //   console.error("Error sending email:", error);
-    //   return res.status(500).json({ error: "Failed to send email" });
-    // }
-
-    // await transporter
-    //   .sendMail(mailOptions)
-    //   .then(() => {
-    //     console.log("Email sent successfully");
-    //   })
-    //   .catch((error) => {
-    //     console.error("Error sending email:", error);
-    //     return res.status(500).json({ error: "Failed to send email" });
-    //   });
-
-    res.status(200).json({ message: "Contact form submitted successfully!" });
+      console.log("Email sent successfully");
+      return res
+        .status(200)
+        .json({ message: "Contact form submitted successfully!" });
+    } catch (error) {
+      console.error("Error sending email:", error);
+      return res.status(500).json({ error: "Failed to send email" });
+    }
+    // res.status(200).json({ message: "Contact form submitted successfully!" });
   } catch (error) {
     console.error("Error submitting contact form:", error);
     res.status(500).json({ error: "Something went wrong" });

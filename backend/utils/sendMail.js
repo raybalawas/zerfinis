@@ -1,5 +1,5 @@
 // utils/sendMail.js
-const nodemailer = require("nodemailer");
+import nodemailer from "nodemailer";
 
 const sendMail = async (to, subject, html) => {
   const transporter = nodemailer.createTransport({
@@ -20,4 +20,4 @@ const sendMail = async (to, subject, html) => {
   await transporter.sendMail(mailOptions);
 };
 
-module.exports = sendMail;
+export default sendMail;
